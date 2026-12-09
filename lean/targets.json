@@ -24,6 +24,30 @@
           "value": "这两项系数给出有限通道下各阶累积量的主导涨落和首项修正。"
         }
       },
+      "review": {
+        "boundary_cases": "M=1 is included with empty Vandermondes, and n=2 gives the variance. The density support can include its Lebesgue-null boundary. The threshold is positive.",
+        "correspondence": {
+          "conclusion": "The sign factor, both coefficients and their powers of M and γ, and the absolute eventual remainder agree with Eq. (58).",
+          "correspondence": "Target.lean lines 8–30 specify the distribution and cumulant. Lines 33–38 express the quantified two-term expansion with exactly the advertised bound. The frozen manuscript explains the same bound and model.",
+          "definitions": "Grabsch’s β=2 inverse-delay law, expressed in Novaes’s dwell-time units, is normalized from its explicit translated joint density. The observable is the normalized trace, and its cumulant is the derivative of the log moment-generating function at zero.",
+          "hypotheses": "Perfect coupling, uniform absorption and β=2 enter through the explicit law. M is a positive integer, n≥2, and γ tends to positive infinity at fixed M and n.",
+          "reviewer": "site-review-wtt2VMPIF9Q3U7OAUlhV1oeViH9ySBDtmclFS_xrJc4",
+          "scope": "This review covers the all-order finite-channel Eq. (58) in Novaes’s stated unitary scattering model.",
+          "source_statement": "Marcel Novaes, Time delay statistics for chaotic cavities with absorption, arXiv:2305.18235v1, §5 p. 7 Eq. (58)."
+        },
+        "dependencies": "The target imports Mathlib only. Source equivalence of the law uses Grabsch arXiv:1909.01002v2 Eqs. (3)–(4) with τ_H=Mτ_d. The optional pinned proof is a separate Lean declaration.",
+        "domains": "Two arrays Fin M → ℝ with x_i≥0 and 0≤y_j≤γ, M≥1, n≥2, γ≥γ₀>0, and witnesses C, γ₀ for each pair (M,n).",
+        "evidence": {
+          "audit_sha256": "a8b2db5120351189d5ad1c3dc67b411a6661e546d524106fa4270599810306c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fabdb4c544bbaba3ac8718a1a67637c3766c5ef44262406d87777eac496df05e"
+        },
+        "nonvacuity": "The density has finite positive mass for every permitted M and γ. The delay is bounded, so the cumulant exists. The ray above every permitted threshold is nonempty.",
+        "preparer": "site-publication-e737ce2ee8283f274b6a989735cc65ed78b81905",
+        "reviewer": "site-review-wtt2VMPIF9Q3U7OAUlhV1oeViH9ySBDtmclFS_xrJc4",
+        "source_sha256": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790",
+        "target_digest": "3f13f6f331be2169bc50b011f1c606aa62c58d1982abedc1182152a9dde255a6"
+      },
       "source": {
         "authors": [
           "Marcel Novaes"
@@ -34,7 +58,7 @@
         "revision": "e737ce2ee8283f274b6a989735cc65ed78b81905",
         "sha256": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3f13f6f331be2169bc50b011f1c606aa62c58d1982abedc1182152a9dde255a6"
     }
   }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a chaotic cavity with perfect coupling, uniform absorption and broken time-reversal symmetry ($\\beta=2$).",
+      "id": "model",
+      "lean_fragment": "if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ γ) then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\exp\\!\\left[-M\\left(\\sum_{i=1}^M x_i+\\sum_{j=1}^M y_j\\right)\\right]\\Delta(x)^2\\Delta(y)^2\\prod_{i,j=1}^M(\\gamma+x_i-y_j).",
+      "id": "density",
+      "lean_fragment": "∏ i, ∏ j, (γ + p.1 i - p.2 j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau_W=M^{-1}\\operatorname{Tr}(Q)=M^{-1}\\sum_{i=1}^M(\\gamma+x_i)^{-1},\\qquad",
+      "id": "delay",
+      "lean_fragment": "(M : ℝ)⁻¹ * ∑ i, 1 / (γ + p.1 i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k_n(\\gamma)=\\left.\\frac{d^n}{dt^n}\\log \\mathbb{E}_\\gamma[e^{t\\tau_W}]\\right|_{t=0}.",
+      "id": "cumulant",
+      "lean_fragment": "iteratedDeriv n (cgf (NovaesStrongAbsorption.wignerDelay M γ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\frac{(n-1)!}{M^{2n-2}\\gamma^{2n}}",
+      "id": "expansion",
+      "lean_fragment": "(n - 1).factorial / ((M : ℝ) ^ (2 * n - 2) * γ ^ (2 * n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $\\gamma\\ge\\gamma_0$.",
+      "id": "remainder",
+      "lean_fragment": "C / γ ^ (2 * n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e737ce2ee8283f274b6a989735cc65ed78b81905",
+  "reading": {
+    "en": {
+      "contribution": "The proposition specifies both coefficients and the eventual error bound for every fixed M≥1 and cumulant order n≥2 in the finite-channel unitary model.",
+      "credit": "Marcel Novaes proposed Eq. (58) in 2023. Aurélien Grabsch derived the joint law and leading large-channel variance. The pinned TrureTuring declaration proves the full conjecture for that law.",
+      "motivation": "The strong-absorption coefficients describe how Wigner time-delay fluctuations depend on absorption at fixed channel count.",
+      "statement": "Let $M\\ge 1$ be the number of channels. Consider a chaotic cavity with perfect coupling, uniform absorption and broken time-reversal symmetry ($\\beta=2$). Measure delays in units of the classical dwell time $\\tau_d$ and let $\\gamma=\\tau_d/\\tau_a>0$, where $\\tau_a$ is the absorption time. In Novaes’s convention $Q=(I_M-SS^\\dagger)/\\gamma$. In the finite-channel random-matrix law, the inverse proper delays are $\\gamma+x_i$. Use the probability law on $x_i\\ge 0$ and $0\\le y_j\\le\\gamma$ with density proportional to\n$$\n\\exp\\!\\left[-M\\left(\\sum_{i=1}^M x_i+\\sum_{j=1}^M y_j\\right)\\right]\\Delta(x)^2\\Delta(y)^2\\prod_{i,j=1}^M(\\gamma+x_i-y_j).\n$$\nHere $\\Delta(z)=\\prod_{i<j}(z_j-z_i)$ and $\\mathbb{E}_\\gamma$ denotes expectation under this normalized law. The Wigner time delay and its $n$th cumulant are\n$$\n\\tau_W=M^{-1}\\operatorname{Tr}(Q)=M^{-1}\\sum_{i=1}^M(\\gamma+x_i)^{-1},\\qquad\nk_n(\\gamma)=\\left.\\frac{d^n}{dt^n}\\log \\mathbb{E}_\\gamma[e^{t\\tau_W}]\\right|_{t=0}.\n$$\nProve the conjectured expansion for each fixed $M\\ge 1$ and each integer $n>1$ as $\\gamma\\to+\\infty$:\n$$\n(-1)^n k_n(\\gamma)\n=\\frac{(n-1)!}{M^{2n-2}\\gamma^{2n}}\n-\\frac{(2n-1)n(n-1)!}{M^{2n-2}\\gamma^{2n+1}}\n+O\\!\\left(\\gamma^{-(2n+2)}\\right).\n$$\nThe remainder means that for each pair $(M,n)$ there exist $C$ and $\\gamma_0>0$ such that the absolute error after subtracting the two displayed terms from $(-1)^n k_n(\\gamma)$ is at most $C/\\gamma^{2n+2}$ for every $\\gamma\\ge\\gamma_0$.",
+      "title": "Novaes’s strong-absorption cumulant conjecture for Wigner time delay"
+    },
+    "zh": {
+      "contribution": "题面给出有限通道酉类模型中任意固定正通道数、任意至少二阶累积量的前两项与最终成立的误差界。",
+      "credit": "Marcel Novaes 于 2023 年在式 (58) 提出猜想。Aurélien Grabsch 推导了联合概率律和大通道数下的方差首项。TrureTuring 的固定声明在该概率律下证明完整猜想。",
+      "motivation": "强吸收展开的系数刻画了固定通道数下维格纳时延涨落随吸收强度的变化。",
+      "statement": "设 $M\\ge 1$ 为散射通道数。考虑完全耦合、均匀吸收且时间反演对称性破缺（$\\beta=2$）的混沌腔。以经典驻留时间 $\\tau_d$ 为时间单位，设 $\\gamma=\\tau_d/\\tau_a>0$，其中 $\\tau_a$ 为吸收时间。按 Novaes 的定义，$Q=(I_M-SS^\\dagger)/\\gamma$。在有限通道随机矩阵模型中，本征时延的倒数为 $\\gamma+x_i$。取定义在 $x_i\\ge 0$、$0\\le y_j\\le\\gamma$ 上的概率分布，其密度正比于\n$$\n\\exp\\!\\left[-M\\left(\\sum_{i=1}^M x_i+\\sum_{j=1}^M y_j\\right)\\right]\\Delta(x)^2\\Delta(y)^2\\prod_{i,j=1}^M(\\gamma+x_i-y_j).\n$$\n其中 $\\Delta(z)=\\prod_{i<j}(z_j-z_i)$，$\\mathbb{E}_\\gamma$ 表示关于该归一化分布的期望。维格纳时延及其第 $n$ 阶累积量为\n$$\n\\tau_W=M^{-1}\\operatorname{Tr}(Q)=M^{-1}\\sum_{i=1}^M(\\gamma+x_i)^{-1},\\qquad\nk_n(\\gamma)=\\left.\\frac{d^n}{dt^n}\\log \\mathbb{E}_\\gamma[e^{t\\tau_W}]\\right|_{t=0}.\n$$\n证明对每个固定的 $M\\ge 1$ 和每个整数 $n>1$，当 $\\gamma\\to+\\infty$ 时，以下猜想的展开成立。\n$$\n(-1)^n k_n(\\gamma)\n=\\frac{(n-1)!}{M^{2n-2}\\gamma^{2n}}\n-\\frac{(2n-1)n(n-1)!}{M^{2n-2}\\gamma^{2n+1}}\n+O\\!\\left(\\gamma^{-(2n+2)}\\right).\n$$\n余项的含义是：对每一对 $(M,n)$，存在 $C$ 和 $\\gamma_0>0$，使得对所有 $\\gamma\\ge\\gamma_0$，$(-1)^n k_n(\\gamma)$ 减去所列两项所得误差的绝对值至多为 $C/\\gamma^{2n+2}$。",
+      "title": "Novaes 的维格纳时延强吸收累积量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-034816-14A1-NovaesStrongAbsorptionCumulants",
+  "review_scope": {
+    "boundary_cases": "M=1 is included with empty Vandermondes, and n=2 gives the variance. The density support can include its Lebesgue-null boundary. The threshold is positive.",
+    "correspondence": {
+      "conclusion": "The sign factor, both coefficients and their powers of M and γ, and the absolute eventual remainder agree with Eq. (58).",
+      "correspondence": "Target.lean lines 8–30 specify the distribution and cumulant. Lines 33–38 express the quantified two-term expansion with exactly the advertised bound. The frozen manuscript explains the same bound and model.",
+      "definitions": "Grabsch’s β=2 inverse-delay law, expressed in Novaes’s dwell-time units, is normalized from its explicit translated joint density. The observable is the normalized trace, and its cumulant is the derivative of the log moment-generating function at zero.",
+      "hypotheses": "Perfect coupling, uniform absorption and β=2 enter through the explicit law. M is a positive integer, n≥2, and γ tends to positive infinity at fixed M and n.",
+      "reviewer": "site-review-wtt2VMPIF9Q3U7OAUlhV1oeViH9ySBDtmclFS_xrJc4",
+      "scope": "This review covers the all-order finite-channel Eq. (58) in Novaes’s stated unitary scattering model.",
+      "source_statement": "Marcel Novaes, Time delay statistics for chaotic cavities with absorption, arXiv:2305.18235v1, §5 p. 7 Eq. (58)."
+    },
+    "dependencies": "The target imports Mathlib only. Source equivalence of the law uses Grabsch arXiv:1909.01002v2 Eqs. (3)–(4) with τ_H=Mτ_d. The optional pinned proof is a separate Lean declaration.",
+    "domains": "Two arrays Fin M → ℝ with x_i≥0 and 0≤y_j≤γ, M≥1, n≥2, γ≥γ₀>0, and witnesses C, γ₀ for each pair (M,n).",
+    "nonvacuity": "The density has finite positive mass for every permitted M and γ. The delay is bounded, so the cumulant exists. The ray above every permitted threshold is nonempty.",
+    "preparer": "site-publication-e737ce2ee8283f274b6a989735cc65ed78b81905",
+    "reviewer": "site-review-wtt2VMPIF9Q3U7OAUlhV1oeViH9ySBDtmclFS_xrJc4",
+    "source_sha256": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790",
+    "target_digest": "3f13f6f331be2169bc50b011f1c606aa62c58d1982abedc1182152a9dde255a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel Novaes"
+    ],
+    "locator": "arXiv:2305.18235v1, §5, p. 7, Eq. (58), the conjecture for n > 1.",
+    "path": "README.md",
+    "prior_credit": "Marcel Novaes conjectured the two coefficients and gave low-order semiclassical calculations. Aurélien Grabsch supplied the finite-channel random-matrix law and the leading large-M variance asymptotic. TrureTuring’s StrongAbsorptionCumulants.result proves both coefficients and the remainder bound for every M ≥ 1 and n ≥ 2 for the specified law.",
+    "revision": "e737ce2ee8283f274b6a989735cc65ed78b81905",
+    "sha256": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790"
+  },
+  "source_digest": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790",
+  "sources": {
+    "README.md": {
+      "sha256": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Probability.Moments.MGFAnalytic\nimport Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral\n\nopen MeasureTheory ProbabilityTheory\nopen scoped BigOperators\n\n/-- Grabsch's finite-channel reflection law in shifted inverse rates, before normalization. -/\nnoncomputable def NovaesStrongAbsorption.weight (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  if (∀ i, 0 ≤ p.1 i) ∧ (∀ j, 0 ≤ p.2 j ∧ p.2 j ≤ γ) then\n    Real.exp (-(M : ℝ) * (∑ i, p.1 i + ∑ j, p.2 j)) *\n      (∏ i, ∏ j, if i < j then (p.1 i - p.1 j) ^ 2 * (p.2 i - p.2 j) ^ 2 else 1) *\n      ∏ i, ∏ j, (γ + p.1 i - p.2 j)\n  else 0\n\n/-- Normalize the density with respect to Lebesgue measure on the two channel arrays. -/\nnoncomputable def NovaesStrongAbsorption.law (M : ℕ) (γ : ℝ) :\n    Measure ((Fin M → ℝ) × (Fin M → ℝ)) :=\n  let μ := volume.withDensity (fun p => ENNReal.ofReal (NovaesStrongAbsorption.weight M γ p))\n  (μ Set.univ)⁻¹ • μ\n\n/-- Wigner delay in dwell-time units, the mean of the proper delays. -/\nnoncomputable def NovaesStrongAbsorption.wignerDelay (M : ℕ) (γ : ℝ)\n    (p : (Fin M → ℝ) × (Fin M → ℝ)) : ℝ :=\n  (M : ℝ)⁻¹ * ∑ i, 1 / (γ + p.1 i)\n\n/-- The nth derivative of the log moment-generating function at zero. -/\nnoncomputable def NovaesStrongAbsorption.cumulant (M n : ℕ) (γ : ℝ) : ℝ :=\n  iteratedDeriv n (cgf (NovaesStrongAbsorption.wignerDelay M γ)\n    (NovaesStrongAbsorption.law M γ)) 0\n\n/-- Novaes, arXiv:2305.18235v1, Eq. (58). The constants may depend on M and n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M : ℕ, 1 ≤ M → ∀ n : ℕ, 2 ≤ n → ∃ C γ₀ : ℝ, 0 < γ₀ ∧ ∀ γ : ℝ, γ₀ ≤ γ →\n    |(-1 : ℝ) ^ n * NovaesStrongAbsorption.cumulant M n γ -\n      ((n - 1).factorial / ((M : ℝ) ^ (2 * n - 2) * γ ^ (2 * n)) -\n        (2 * n - 1) * n * (n - 1).factorial / ((M : ℝ) ^ (2 * n - 2) * γ ^ (2 * n + 1)))| ≤\n      C / γ ^ (2 * n + 2)\n",
+    "state": "preparing",
+    "target_digest": "3f13f6f331be2169bc50b011f1c606aa62c58d1982abedc1182152a9dde255a6"
+  },
+  "target_id": "proposition"
+}
