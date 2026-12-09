@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Using x ≥ 0 instead of x > 0 changes only a Lebesgue-null boundary.",
+      "clause": "model",
+      "conclusion": "The indicator gives the translated support of Grabsch Eqs. (3)–(4).",
+      "definitions": "The support is the orthant for x and the closed cube [0,γ]^M for y.",
+      "dependencies": "The model is realized by an explicit density with respect to finite product Lebesgue measure.",
+      "hypotheses": "Novaes uses the unitary class with uniform absorption. Grabsch gives its perfectly coupled law.",
+      "nonvacuity": "For γ > 0 and M ≥ 1 the support contains boxes with positive measure.",
+      "quantifiers": "Each of the two arrays has M real coordinates.",
+      "scope_and_credit": "Marcel Novaes specifies the scattering setting. Aurélien Grabsch supplies the finite-channel law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M=1 the Vandermonde products are empty and equal one.",
+      "clause": "density",
+      "conclusion": "The resulting density equals the target weight up to normalization. The factor γ+x_i-y_j is nonnegative on the support.",
+      "definitions": "Set Γ_i = γ + x_i and t_j = y_j in Grabsch Eq. (4). At β=2, the auxiliary endpoint factors have power zero and N_t=M.",
+      "dependencies": "The target uses volume.withDensity followed by multiplication by the inverse total mass.",
+      "hypotheses": "The common positive factor exp(-M²γ) cancels on normalization. Squared Vandermondes are unchanged by translation or reversal of the pairwise differences.",
+      "nonvacuity": "The weight is strictly positive on the interior with pairwise distinct coordinates and is integrable by exponential decay in the unbounded coordinates.",
+      "quantifiers": "The products run over every pair of channels, and each Vandermonde runs over each ordered pair i < j.",
+      "scope_and_credit": "The explicit model is Grabsch arXiv:1909.01002v2, Eqs. (3)–(4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For γ>0 and x_i≥0 the denominators are positive, including x_i=0.",
+      "clause": "delay",
+      "conclusion": "Converting Grabsch to dwell-time units gives proper delays 1/(γ+x_i). The factor M⁻¹ is the normalized trace.",
+      "definitions": "Novaes takes time in dwell-time units and defines the Wigner delay as the mean proper delay.",
+      "dependencies": "The delay is defined on the product space and evaluated under the supported probability measure.",
+      "hypotheses": "Grabsch uses Heisenberg units with τ_H=Nτ_d and defines Γ=(NQ)⁻¹ in those units.",
+      "nonvacuity": "The delay lies between 0 and 1/γ on the support.",
+      "quantifiers": "For every positive channel count M, the sum ranges over Fin M.",
+      "scope_and_credit": "The normalized trace is Novaes §1. The unit and inverse-rate bridge uses Novaes §2 and Grabsch §1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first asserted case n=2 is its variance.",
+      "clause": "cumulant",
+      "conclusion": "The derivative at zero is the ordinary cumulant of the normalized Wigner delay.",
+      "definitions": "Mathlib cgf is the real log of the expectation of exp(tτ_W), and iteratedDeriv evaluates its n-th derivative.",
+      "dependencies": "The target uses Mathlib Probability.Moments.MGFAnalytic and the frozen law and observable.",
+      "hypotheses": "The law is normalized for M≥1 and γ>0, with a bounded delay on its support.",
+      "nonvacuity": "The moment-generating function is positive and analytic near zero by boundedness, with value 1 at zero.",
+      "quantifiers": "The asymptotic claim covers each natural n with 2 ≤ n.",
+      "scope_and_credit": "Novaes uses this cumulant convention in Eq. (58). His Eq. (12) identifies the second cumulant with the variance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 these terms are 1/(M²γ⁴) and −6/(M²γ⁵), consistent with Novaes Eq. (12).",
+      "clause": "expansion",
+      "conclusion": "The leading coefficient is (n-1)!/M^(2n-2). The next term subtracts (2n-1)n(n-1)!/(M^(2n-2)γ^(2n+1)).",
+      "definitions": "The term on the left is (-1)^n times the cumulant under the stated law.",
+      "dependencies": "The precise coefficient and sign comparison is with Novaes arXiv:2305.18235v1 §5, p. 7, Eq. (58).",
+      "hypotheses": "The limit is γ→+∞ with M and n fixed.",
+      "nonvacuity": "For every permitted M, n, γ the denominators are positive and the leading coefficient is nonzero.",
+      "quantifiers": "The threshold and bound constant follow ∀M≥1 and ∀n≥2 and precede the universal quantifier over γ.",
+      "scope_and_credit": "Novaes states both coefficients as the all-order conjecture. Grabsch Eq. (6) gives the leading variance in the large-channel regime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes γ=γ₀, which is equivalent to the open threshold version by increasing γ₀.",
+      "clause": "remainder",
+      "conclusion": "The exponent 2n+2 is exactly the remainder in Eq. (58). The displayed absolute inequality is the definition of the eventual big-O bound here.",
+      "definitions": "The bound applies to the absolute difference between the signed cumulant and its two-term expansion.",
+      "dependencies": "The proposition states the bound in real arithmetic independently of the upstream solution.",
+      "hypotheses": "The positive threshold keeps γ in the physical positive range. The witnesses can vary with M and n.",
+      "nonvacuity": "The inequality over positive γ already forces C≥0. Evaluating at γ₀ shows this directly.",
+      "quantifiers": "For every pair (M,n) there are real C and γ₀>0 and the bound holds for all real γ≥γ₀.",
+      "scope_and_credit": "The fixed TrureTuring proof establishes both terms and the bound for all stated M and n.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fabdb4c544bbaba3ac8718a1a67637c3766c5ef44262406d87777eac496df05e",
+  "repository": "lean4human/L4H-20261209-034816-14A1-NovaesStrongAbsorptionCumulants",
+  "reviewer_operation": "site-review-wtt2VMPIF9Q3U7OAUlhV1oeViH9ySBDtmclFS_xrJc4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Eq. (58) is represented: the scattering law and units determine the delay, the generating function determines the cumulant, and the conclusion preserves both coefficients and the eventual error bound at each allowed M and n. Eqs. (32), (40), (41), (54) and (55) concern distinct observables or regimes. The English and Chinese publication statements agree with the same frozen Lean proposition.",
+  "source_digest": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790",
+  "target_id": "proposition"
+}
