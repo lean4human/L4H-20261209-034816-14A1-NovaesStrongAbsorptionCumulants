@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-034816-14A1-NovaesStrongAbsorptionCumulants",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M\\ge 1$ be the number of channels. Consider a chaotic cavity with perfect coupling, uniform absorption and broken time-reversal symmetry ($\\beta=2$). Measure delays in units of the classical dwell time $\\tau_d$ and let $\\gamma=\\tau_d/\\tau_a>0$, where $\\tau_a$ is the absorption time. In Novaes’s convention $Q=(I_M-SS^\\dagger)/\\gamma$. In the finite-channel random-matrix law, the inverse proper delays are $\\gamma+x_i$. Use the probability law on $x_i\\ge 0$ and $0\\le y_j\\le\\gamma$ with density proportional to\n$$\n\\exp\\!\\left[-M\\left(\\sum_{i=1}^M x_i+\\sum_{j=1}^M y_j\\right)\\right]\\Delta(x)^2\\Delta(y)^2\\prod_{i,j=1}^M(\\gamma+x_i-y_j).\n$$\nHere $\\Delta(z)=\\prod_{i<j}(z_j-z_i)$ and $\\mathbb{E}_\\gamma$ denotes expectation under this normalized law. The Wigner time delay and its $n$th cumulant are\n$$\n\\tau_W=M^{-1}\\operatorname{Tr}(Q)=M^{-1}\\sum_{i=1}^M(\\gamma+x_i)^{-1},\\qquad\nk_n(\\gamma)=\\left.\\frac{d^n}{dt^n}\\log \\mathbb{E}_\\gamma[e^{t\\tau_W}]\\right|_{t=0}.\n$$\nProve the conjectured expansion for each fixed $M\\ge 1$ and each integer $n>1$ as $\\gamma\\to+\\infty$:\n$$\n(-1)^n k_n(\\gamma)\n=\\frac{(n-1)!}{M^{2n-2}\\gamma^{2n}}\n-\\frac{(2n-1)n(n-1)!}{M^{2n-2}\\gamma^{2n+1}}\n+O\\!\\left(\\gamma^{-(2n+2)}\\right).\n$$\nThe remainder means that for each pair $(M,n)$ there exist $C$ and $\\gamma_0>0$ such that the absolute error after subtracting the two displayed terms from $(-1)^n k_n(\\gamma)$ is at most $C/\\gamma^{2n+2}$ for every $\\gamma\\ge\\gamma_0$.",
+          "title": "Novaes’s strong-absorption cumulant conjecture for Wigner time delay",
+          "value": "The two coefficients quantify the leading fluctuations and their first correction at each cumulant order for a finite number of channels."
+        },
+        "zh": {
+          "statement": "设 $M\\ge 1$ 为散射通道数。考虑完全耦合、均匀吸收且时间反演对称性破缺（$\\beta=2$）的混沌腔。以经典驻留时间 $\\tau_d$ 为时间单位，设 $\\gamma=\\tau_d/\\tau_a>0$，其中 $\\tau_a$ 为吸收时间。按 Novaes 的定义，$Q=(I_M-SS^\\dagger)/\\gamma$。在有限通道随机矩阵模型中，本征时延的倒数为 $\\gamma+x_i$。取定义在 $x_i\\ge 0$、$0\\le y_j\\le\\gamma$ 上的概率分布，其密度正比于\n$$\n\\exp\\!\\left[-M\\left(\\sum_{i=1}^M x_i+\\sum_{j=1}^M y_j\\right)\\right]\\Delta(x)^2\\Delta(y)^2\\prod_{i,j=1}^M(\\gamma+x_i-y_j).\n$$\n其中 $\\Delta(z)=\\prod_{i<j}(z_j-z_i)$，$\\mathbb{E}_\\gamma$ 表示关于该归一化分布的期望。维格纳时延及其第 $n$ 阶累积量为\n$$\n\\tau_W=M^{-1}\\operatorname{Tr}(Q)=M^{-1}\\sum_{i=1}^M(\\gamma+x_i)^{-1},\\qquad\nk_n(\\gamma)=\\left.\\frac{d^n}{dt^n}\\log \\mathbb{E}_\\gamma[e^{t\\tau_W}]\\right|_{t=0}.\n$$\n证明对每个固定的 $M\\ge 1$ 和每个整数 $n>1$，当 $\\gamma\\to+\\infty$ 时，以下猜想的展开成立。\n$$\n(-1)^n k_n(\\gamma)\n=\\frac{(n-1)!}{M^{2n-2}\\gamma^{2n}}\n-\\frac{(2n-1)n(n-1)!}{M^{2n-2}\\gamma^{2n+1}}\n+O\\!\\left(\\gamma^{-(2n+2)}\\right).\n$$\n余项的含义是：对每一对 $(M,n)$，存在 $C$ 和 $\\gamma_0>0$，使得对所有 $\\gamma\\ge\\gamma_0$，$(-1)^n k_n(\\gamma)$ 减去所列两项所得误差的绝对值至多为 $C/\\gamma^{2n+2}$。",
+          "title": "Novaes 的维格纳时延强吸收累积量猜想",
+          "value": "这两项系数给出有限通道下各阶累积量的主导涨落和首项修正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel Novaes"
+        ],
+        "locator": "arXiv:2305.18235v1, §5, p. 7, Eq. (58), the conjecture for n > 1.",
+        "path": "README.md",
+        "prior_credit": "Marcel Novaes conjectured the two coefficients and gave low-order semiclassical calculations. Aurélien Grabsch supplied the finite-channel random-matrix law and the leading large-M variance asymptotic. TrureTuring’s StrongAbsorptionCumulants.result proves both coefficients and the remainder bound for every M ≥ 1 and n ≥ 2 for the specified law.",
+        "revision": "e737ce2ee8283f274b6a989735cc65ed78b81905",
+        "sha256": "39e2c61c9f008f06e732c7e6bccd7270fcadbdea2b918da20d754c6eb47e2790"
+      },
+      "state": "preparing",
+      "target_digest": "3f13f6f331be2169bc50b011f1c606aa62c58d1982abedc1182152a9dde255a6"
+    }
+  }
 }
